@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>你的穿搭风格？趣味测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:linear-gradient(160deg,#1a1a2e,#16213e 60%,#0f3460);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{max-width:440px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:32px 26px;backdrop-filter:blur(8px)}
+h1{font-size:28px;margin:0 0 8px;text-align:center}.sub{text-align:center;opacity:.75;margin-bottom:26px}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#e94560,#f5a623);width:0;transition:.3s}
+.q{font-size:20px;font-weight:700;margin-bottom:18px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:15px 16px;margin:10px 0;font-size:16px;cursor:pointer}
+.opt:active{background:#e94560}
+.start{display:block;width:100%;background:linear-gradient(90deg,#e94560,#f5a623);color:#fff;border:0;border-radius:99px;padding:16px;font-size:18px;font-weight:700;cursor:pointer}
+.res{text-align:center}.emoji{font-size:76px}.type{font-size:30px;font-weight:800;margin:10px 0}
+.desc{line-height:1.8;opacity:.92;text-align:left;background:rgba(255,255,255,.08);border-radius:16px;padding:18px;margin:18px 0}
+.tip{font-size:13px;opacity:.6;text-align:center;margin-top:14px}
+</style></head><body><div class="card" id="app"></div>
+<script>
+const Q=[
+["出门前你花多久打扮？",[["一小时起","glam"],["十分钟搞定","casual"],["看心情","sweet"],["提前搭配好","minimal"]]],
+["衣柜里最多的是？",[["裙子","sweet"],["卫衣牛仔裤","casual"],["黑白灰基础款","minimal"],["闪亮单品","glam"]]],
+["选包包你看重？",[["好看百搭","minimal"],["容量大","casual"],["精致小巧","sweet"],["品牌感","glam"]]],
+["拍照时你？",[["摆pose高手","glam"],["比耶就好","casual"],["找角度显脸小","sweet"],["自然抓拍","minimal"]]],
+["朋友夸你最多的是？",[["有气质","minimal"],["可爱","sweet"],["随性","casual"],["惊艳","glam"]]],
+["鞋子你选？",[["高跟鞋","glam"],["运动鞋","casual"],["小皮鞋","sweet"],["乐福鞋","minimal"]]],
+["妆容风格？",[["全妆精致","glam"],["素颜淡妆","casual"],["粉嫩腮红","sweet"],["干净高级","minimal"]]],
+["约会穿什么？",[["小裙子","sweet"],["牛仔裤白T","casual"],["连衣裙高跟鞋","glam"],["衬衫西装裤","minimal"]]],
+["购物时你？",[["看博主同款","glam"],["舒服最重要","casual"],["可爱就买","sweet"],["只买经典款","minimal"]]],
+["你的气质关键词？",[["甜美","sweet"],["高级","minimal"],["阳光","casual"],["女王","glam"]]]];
+const R={
+sweet:["🍓","甜美少女风","你适合粉嫩色系、小裙子和蝴蝶结，甜度拉满。拍照自带滤镜，亲和力爆棚。"],
+casual:["🧢","休闲阳光风","卫衣牛仔裤运动鞋是你的主场，舒服又好看。你的魅力在松弛感。"],
+minimal:["🤍","高级极简风","黑白灰基础款被你穿出高级感，越简单越显气质。less is more说的就是你。"],
+glam:["💎","精致女王风","你天生适合华丽单品和高跟鞋，走到哪都是焦点。气场这块，拿捏了。"]};
+let i=0,score={};
+const app=document.getElementById('app');
+function home(){app.innerHTML=`<h1>你的穿搭风格？</h1><div class="sub">10道题 · 测测你的隐藏属性<br>测完发给闺蜜一起测</div><button class="start" onclick="start()">开始测试</button><div class="tip">趣味测试，结果仅供娱乐</div>`}
+function start(){i=0;score={};show()}
+function show(){if(i>=Q.length)return result();
+ const[q,opts]=Q[i];
+ app.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${i+1}. ${q}</div>`+
+ opts.map(o=>`<button class="opt" onclick="pick('${o[1]}')">${o[0]}</button>`).join('')}
+function pick(k){score[k]=(score[k]||0)+1;i++;show()}
+function result(){const k=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];const[e,t,d]=R[k];
+ app.innerHTML=`<div class="res"><div class="emoji">${e}</div><div class="type">${t}</div><div class="desc">${d}</div><button class="start" onclick="home()">再测一次</button><div class="tip">截图分享，看看朋友是什么人格</div></div>`}
+home();
+</script></body></html>
